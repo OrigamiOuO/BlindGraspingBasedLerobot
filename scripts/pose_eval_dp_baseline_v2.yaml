@@ -1,0 +1,83 @@
+# =============================================================================
+# DP eval config: pretrain_diffusion on seen & unseen objects (binary tactile)
+#
+# Usage:
+#   cd /home/user/Code/FullTacSys
+#   python -u xiyan_tac_sim/ckpt_batch_eval_pose.py \
+#       --config-file scripts/pose_eval_dp_v2.yaml
+#
+# Both jobs use:
+#   - policy_type: pretrain_diffusion
+#   - tactile_mode: binary
+#   - DDIM with 20 inference steps (10× speedup)
+#   - Base (no rotation) + 1 random rotation per position
+#   - rot_seed: 42 (consistent across objects/positions)
+#   - Grid size: 4 cm, step: 1 cm
+# =============================================================================
+jobs:
+
+  # ---------------------------------------------------------------------------
+  # Job 1: pretrain_diffusion on 10 SEEN objects
+  # ---------------------------------------------------------------------------
+  - name: "baseline_dp_seen_v2"
+    ckpt_root: "ckpt/dp_pretrain_10obj/checkpoints"
+    out_root: "results/baseline_dp_seen_v2"
+    policy_type: "diffusion_baseline"
+    objects:
+      - cube
+      - ball
+      - egg
+      - H
+      - bigegg
+      - cross
+      - cubeball
+      - hollowcube
+      - hour
+      - box
+    random_rot: true
+    include_no_rot: true
+    num_random_samples: 1
+    rot_seed: 42
+    rot1_axis: "z"
+    rot1_range_deg: 180
+    rot2_axis: "x"
+    rot2_range_deg: 90
+    tactile_mode: "binary"
+    steps: 300
+    seed: 42
+    grid_size: 0.04
+    grid_step: 0.01
+    inference_steps: 20
+
+  # ---------------------------------------------------------------------------
+  # Job 2: pretrain_diffusion on 10 UNSEEN objects
+  # ---------------------------------------------------------------------------
+  - name: "baseline_dp_unseen_v2"
+    ckpt_root: "ckpt/dp_pretrain_10obj/checkpoints"
+    out_root: "results/baseline_dp_unseen_v2"
+    policy_type: "diffusion_baseline"
+    objects:
+      - "#"
+      - C
+      - cylinder
+      - E
+      - fork
+      - ring
+      - snowman
+      - T
+      - tetrahedral
+      - triple
+    random_rot: true
+    include_no_rot: true
+    num_random_samples: 1
+    rot_seed: 42
+    rot1_axis: "z"
+    rot1_range_deg: 180
+    rot2_axis: "x"
+    rot2_range_deg: 90
+    tactile_mode: "binary"
+    steps: 300
+    seed: 42
+    grid_size: 0.04
+    grid_step: 0.01
+    inference_steps: 20

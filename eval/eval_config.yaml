@@ -1,0 +1,267 @@
+# =============================================================================
+# 7-Job eval config: pretrain_act + pretrain_mlp + pretrain_dp × (seen + unseen)
+#
+# Usage:
+#   cd /home/user/Code/FullTacSys
+#   python -u xiyan_tac_sim/ckpt_batch_eval_pose.py \
+#       --config-file xiyan_tac_sim/eval_config.yaml
+#
+# Job summary:
+#   1. pretrain_act_seen       : ACT policy, 10 seen objects,  no rotation
+#   2. pretrain_mlp_seen       : MLP policy, 10 seen objects,  base + random rot
+#   3. pretrain_mlp_unseen     : MLP policy, 10 unseen objects, base + random rot
+#   4. pretrain_act_unseen     : ACT policy, 10 unseen objects, base + random rot
+#   5. pretrain_dp_seen_4k     : DP policy (step 040000), binary tactile, 10 seen objects,   base + random rot
+#   6. pretrain_dp_unseen_4k   : DP policy (step 040000), binary tactile, 10 unseen objects, base + random rot
+#   7. cont_pretrain_dp_seen_4k: DP policy (ALL ckpts), continuous tactile, 10 seen objects,   base + random rot
+# =============================================================================
+jobs:
+
+  # -------------------------------------------------------------------------
+  # Job 1: pretrain_act on seen objects — no rotation
+  # -------------------------------------------------------------------------
+  # - name: "pretrain_act_seen"
+  #   ckpt_root: "ckpt/act_pretrain_10obj/checkpoints"
+  #   out_root: "results/pretrain_act_seen2"
+  #   policy_type: "pretrain_act"
+  #   objects:
+  #     - cube
+  #     - ball
+  #     - egg
+  #     - H
+  #     - bigegg
+  #     - cross
+  #     - cubeball
+  #     - hollowcube
+  #     - hour
+  #     - box
+  #   random_rot: false
+  #   rot1_range_deg: 0
+  #   rot2_range_deg: 0
+  #   steps: 300
+  #   seed: 42
+  #   grid_size: 0.04
+  #   grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 2: pretrain_mlp on seen objects — base + random rotation
+  # -------------------------------------------------------------------------
+  # - name: "pretrain_mlp_seen"
+  #   ckpt_root: "ckpt/pretrain_mlp/checkpoints"
+  #   out_root: "results/pretrain_mlp_seen"
+  #   policy_type: "pretrain_mlp"
+  #   objects:
+  #     - cube
+  #     - ball
+  #     - egg
+  #     - H
+  #     - bigegg
+  #     - cross
+  #     - cubeball
+  #     - hollowcube
+  #     - hour
+  #     - box
+  #   random_rot: true
+  #   include_no_rot: true
+  #   num_random_samples: 1
+  #   rot_seed: 42
+  #   rot1_axis: "z"
+  #   rot1_range_deg: 180
+  #   rot2_axis: "x"
+  #   rot2_range_deg: 90
+  #   steps: 300
+  #   seed: 42
+  #   grid_size: 0.04
+  #   grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 3: pretrain_mlp on UNSEEN objects — base + random rotation
+  # -------------------------------------------------------------------------
+  # - name: "pretrain_mlp_unseen"
+  #   ckpt_root: "ckpt/pretrain_mlp/checkpoints"
+  #   out_root: "results/pretrain_mlp_unseen"
+  #   policy_type: "pretrain_mlp"
+  #   objects:
+  #     - "#"
+  #     - C
+  #     - cylinder
+  #     - E
+  #     - fork
+  #     - ring
+  #     - snowman
+  #     - T
+  #     - tetrahedral
+  #     - triple
+  #   random_rot: true
+  #   include_no_rot: true
+  #   num_random_samples: 1
+  #   rot_seed: 42
+  #   rot1_axis: "z"
+  #   rot1_range_deg: 180
+  #   rot2_axis: "x"
+  #   rot2_range_deg: 90
+  #   steps: 300
+  #   seed: 42
+  #   grid_size: 0.04
+  #   grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 4: pretrain_act on UNSEEN objects — base + random rotation
+  # -------------------------------------------------------------------------
+  # - name: "pretrain_act_unseen"
+  #   ckpt_root: "ckpt/act_pretrain_10obj/checkpoints"
+  #   out_root: "results/pretrain_act_unseen"
+  #   policy_type: "pretrain_act"
+  #   objects:
+  #     - "#"
+  #     - C
+  #     - cylinder
+  #     - E
+  #     - fork
+  #     - ring
+  #     - snowman
+  #     - T
+  #     - tetrahedral
+  #     - triple
+  #   random_rot: true
+  #   include_no_rot: true
+  #   num_random_samples: 1
+  #   rot_seed: 42
+  #   rot1_axis: "z"
+  #   rot1_range_deg: 180
+  #   rot2_axis: "x"
+  #   rot2_range_deg: 90
+  #   steps: 300
+  #   seed: 42
+  #   grid_size: 0.04
+  #   grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 5: pretrain_dp on SEEN objects — step 040000, binary tactile, base + random rot
+  # -------------------------------------------------------------------------
+  # - name: "pretrain_dp_seen_4k"
+  #   ckpt_root: "ckpt/dp_pretrain_10obj/checkpoints"
+  #   ckpt_name: "040000"
+  #   out_root: "results/pretrain_dp_seen_4k"
+  #   policy_type: "pretrain_diffusion"
+  #   objects:
+  #     - cube
+  #     - ball
+  #     - egg
+  #     - H
+  #     - bigegg
+  #     - cross
+  #     - cubeball
+  #     - hollowcube
+  #     - hour
+  #     - box
+  #   random_rot: true
+  #   include_no_rot: true
+  #   num_random_samples: 1
+  #   rot_seed: 42
+  #   rot1_axis: "z"
+  #   rot1_range_deg: 180
+  #   rot2_axis: "x"
+  #   rot2_range_deg: 90
+  #   tactile_mode: "binary"
+  #   steps: 300
+  #   seed: 42
+  #   grid_size: 0.04
+  #   grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 6: pretrain_dp on UNSEEN objects — step 040000, binary tactile, base + random rot
+  # -------------------------------------------------------------------------
+  - name: "pretrain_dp_unseen_4k"
+    ckpt_root: "ckpt/dp_pretrain_10obj/checkpoints"
+    ckpt_name: "040000"
+    out_root: "results/pretrain_dp_unseen_4k"
+    policy_type: "pretrain_diffusion"
+    objects:
+      # - "#"
+      # - C
+      # - cylinder
+      # - E
+      # - fork
+      - ring
+      - snowman
+      - T
+      - tetrahedral
+      - triple
+    random_rot: true
+    include_no_rot: true
+    num_random_samples: 1
+    rot_seed: 42
+    rot1_axis: "z"
+    rot1_range_deg: 180
+    rot2_axis: "x"
+    rot2_range_deg: 90
+    tactile_mode: "binary"
+    steps: 300
+    seed: 42
+    grid_size: 0.04
+    grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 7: cont_dp on SEEN objects — ALL checkpoints, continuous tactile, base + random rot
+  # -------------------------------------------------------------------------
+  - name: "cont_pretrain_dp_seen"
+    ckpt_root: "ckpt/cont_dp_pretrain_10obj/checkpoints"
+    out_root: "results/cont_pretrain_dp_seen"
+    policy_type: "pretrain_diffusion"
+    objects:
+      - cube
+      - ball
+      - egg
+      - H
+      - bigegg
+      - cross
+      - cubeball
+      - hollowcube
+      - hour
+      - box
+    random_rot: true
+    include_no_rot: true
+    num_random_samples: 1
+    rot_seed: 42
+    rot1_axis: "z"
+    rot1_range_deg: 180
+    rot2_axis: "x"
+    rot2_range_deg: 90
+    tactile_mode: "continuous"
+    steps: 300
+    seed: 42
+    grid_size: 0.04
+    grid_step: 0.01
+
+  # -------------------------------------------------------------------------
+  # Job 8: dpbaseline in seen objects — ALL checkpoints, binary tactile, base + random rot
+  # -------------------------------------------------------------------------
+  - name: "dpbaseline_seen"
+    ckpt_root: "ckpt/dpbaseline_seen/checkpoints"
+    out_root: "results/dpbaseline_seen"
+    policy_type: "pretrain_diffusion"
+    objects:
+      - cube
+      - ball1
+      - egg
+      - H
+      - bigegg
+      - cross
+      - cubeball
+      - hollowcube
+      - hour
+      - box
+    random_rot: true
+    include_no_rot: true
+    num_random_samples: 1
+    rot_seed: 42
+    rot1_axis: "z"
+    rot1_range_deg: 180
+    rot2_axis: "x"
+    rot2_range_deg: 90
+    tactile_mode: "binary"
+    steps: 300
+    seed: 42
+    grid_size: 0.04
+    grid_step: 0.01

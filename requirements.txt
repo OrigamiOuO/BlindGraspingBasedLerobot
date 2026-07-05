@@ -1,0 +1,42 @@
+# ============================
+# FullTacSys 依赖
+# ============================
+# LeRobot（通过 submodule 安装: pip install -e lerobot/）
+# 本文件仅列出 lerobot 之外的自定义代码依赖
+
+# 基础科学计算
+numpy>=1.24.0
+scipy>=1.10.0
+
+# PyTorch（安装时请根据 CUDA 版本选择）
+# CUDA 12.1:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# CPU only:   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+torchvision>=0.17.0
+
+# MuJoCo 仿真
+mujoco>=3.0.0
+dm_control>=1.0.14
+
+# 强化学习环境
+gymnasium>=1.1.1
+
+# 计算机视觉 / 数据
+opencv-python-headless
+imageio>=2.31.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+tqdm
+
+# 3D 几何
+trimesh>=4.0.0
+transforms3d>=0.4.1
+
+# 配置 / 工具
+PyYAML>=6.0
+absl-py>=1.0.0
+ml_collections>=0.1.0
+einops>=0.6.0
+
+# 日志 / 实验跟踪
+wandb>=0.24.0
